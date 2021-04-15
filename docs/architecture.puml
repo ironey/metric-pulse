@@ -1,0 +1,70 @@
+@startuml metric-pulse-architecture
+skinparam backgroundColor transparent
+
+cloud "Data Sources" as sources {
+    rectangle "Applications" as apps
+    rectangle "Infrastructure" as infra
+    rectangle "Business KPIs" as kpis
+}
+
+rectangle "Metric Pulse" as pulse #LightBlue {
+    rectangle "Collection Layer" as collect {
+        rectangle "Collectors" as collectors
+        rectangle "Event Bus" as bus
+        rectangle "Buffer" as buffer
+    }
+
+    rectangle "Processing Engine" as engine #LightGreen {
+        rectangle "Stream Processor" as stream
+        rectangle "ML Analyzer" as ml
+        rectangle "Anomaly Detector" as anomaly
+    }
+
+    database "Time Series Store" as tsdb #Pink {
+        database "Raw Metrics" as raw
+        database "Aggregations" as agg
+        database "Predictions" as pred
+    }
+
+    rectangle "Alert Manager" as alerts #Orange {
+        rectangle "Rule Engine" as rules
+        rectangle "Smart Alerting" as smart
+        rectangle "Notification Hub" as notify
+    }
+
+    rectangle "API Gateway" as api
+}
+
+cloud "Consumers" as consumers {
+    rectangle "Dashboards" as dash
+    rectangle "BI Tools" as bi
+    rectangle "Alert Channels" as channels
+}
+
+sources --> collect : Metrics
+collect --> engine : Process
+engine --> tsdb : Store
+engine --> alerts : Monitor
+api --> consumers : Serve
+
+note right of collect
+  Multi-protocol metric
+  collection system
+end note
+
+note right of engine
+  ML-powered metric
+  analysis engine
+end note
+
+note right of tsdb
+  High-performance
+  time series storage
+end note
+
+note right of alerts
+  Intelligent alert
+  management system
+end note
+
+@enduml
