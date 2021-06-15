@@ -2,3 +2,5 @@
 feat: Add basic data processing pipeline
 // Updated: 2021-05-15T10:00:00
 feat: Implement error handling
+// Updated: 2021-06-15T10:00:00
+feat: Add logging system
